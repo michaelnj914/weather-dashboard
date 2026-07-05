@@ -1,5 +1,5 @@
 // ── YOUR API KEY ──
-const API_KEY = "904f2ba14b54a82408e38a1673b58b36";
+const API_KEY = "your_api_key_here";
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
 // ── DISPLAY TODAY'S DATE IN THE HEADER ──
