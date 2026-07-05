@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">🌤 WeatherDash</div>
+      <div class="header-date" id="headerDate"></div>
+    </header>
+
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search city..."
+          />
+        </div>
+        <button id="btnLocation" title="Use my location">📍</button>
+        <button id="btnSearch">Search</button>
+      </div>
+      <p id="errorMessage"></p>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div id="loadingState" style="display:none;">
+      <div class="loading-text">Fetching weather data...</div>
+    </div>
+
+    <!-- WEATHER CONTENT (hidden until data loads) -->
+    <div id="weatherContent" style="display:none;">
+
+      <!-- CURRENT WEATHER CARD -->
+      <div class="current-card">
+        <div class="current-left">
+          <div class="city-name" id="cityName"></div>
+          <div class="weather-desc" id="weatherDesc"></div>
+          <div class="weather-meta">
+            <span>💧 <span id="humidity"></span>%</span>
+            <span>💨 <span id="windSpeed"></span> km/h</span>
+            <span>👁 <span id="visibility"></span> km</span>
+          </div>
+        </div>
+        <div class="current-right">
+          <div class="weather-icon" id="weatherIcon"></div>
+          <div class="temperature" id="temperature"></div>
+        </div>
+      </div>
+
+      <!-- FEELS LIKE + MIN MAX ROW -->
+      <div class="extra-row">
+        <div class="extra-card">
+          <div class="extra-label">Feels Like</div>
+          <div class="extra-value" id="feelsLike"></div>
+        </div>
+        <div class="extra-card">
+          <div class="extra-label">Min Temp</div>
+          <div class="extra-value" id="tempMin"></div>
+        </div>
+        <div class="extra-card">
+          <div class="extra-label">Max Temp</div>
+          <div class="extra-value" id="tempMax"></div>
+        </div>
+        <div class="extra-card">
+          <div class="extra-label">Pressure</div>
+          <div class="extra-value" id="pressure"></div>
+        </div>
+      </div>
+
+      <!-- 5 DAY FORECAST -->
+      <div class="forecast-section">
+        <div class="forecast-label">5-Day Forecast</div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE (shown before any search) -->
+    <div id="emptyState">
+      <div class="empty-icon">🌍</div>
+      <div class="empty-text">Search for a city to see the weather</div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
